@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "codehound"
+version = "1.0.0"
+description = "AI-Driven Multi-Agent Code Quality CLI — Scan, Fix, Test, Report"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "CodeHound Team"}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Quality Assurance",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+codehound = "codehound.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "rich>=13.0"]
+
+[tool.setuptools.packages.find]
+include = ["codehound*"]
